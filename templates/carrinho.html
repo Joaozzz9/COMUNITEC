@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>🛍️ Seu Carrinho</h2>
+{% if itens %}
+<table class="table table-dark table-striped mt-3">
+  <thead>
+    <tr><th>Produto</th><th>Qtd</th><th>Acessórios</th><th>Subtotal</th><th></th></tr>
+  </thead>
+  <tbody>
+  {% for it in itens %}
+    <tr>
+      <td>{{ it.produto.nome }}</td>
+      <td>
+        <form method="POST" action="{{ url_for('alterar_quantidade', produto_id=it.produto.id) }}" style="display:inline;">
+          <input type="hidden" name="acao" value="menos">
+          <button class="btn btn-sm btn-secondary">-</button>
+        </form>
+        <span class="mx-2">{{ it.quantidade }}</span>
+        <form method="POST" action="{{ url_for('alterar_quantidade', produto_id=it.produto.id) }}" style="display:inline;">
+          <input type="hidden" name="acao" value="mais">
+          <button class="btn btn-sm btn-secondary">+</button>
+        </form>
+      </td>
+      <td>
+        {% if it.acessorios %}
+          <ul class="mb-0">
+            {% for a in it.acessorios %}<li>{{ a.nome }} ({{ a.preco | moeda }})</li>{% endfor %}
+          </ul>
+        {% else %}
+          —
+        {% endif %}
+      </td>
+      <td>{{ it.subtotal | moeda }}</td>
+      <td><a href="{{ url_for('remover_item', produto_id=it.produto.id) }}" class="btn btn-sm btn-danger">Remover</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<div class="d-flex justify-content-between align-items-center">
+  <h4>Total: {{ total | moeda }}</h4>
+  <form method="POST" action="{{ url_for('checkout') }}">
+    <button class="btn btn-custom">Finalizar Compra</button>
+  </form>
+</div>
+{% else %}
+<p class="mt-3">Seu carrinho está vazio.</p>
+{% endif %}
+{% endblock %}

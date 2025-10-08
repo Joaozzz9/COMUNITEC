@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center mb-4">Escolha seu Raspberry Pi com Linux</h2>
+<div class="row">
+  {% for p in produtos %}
+  <div class="col-md-3 mb-4">
+    <div class="card h-100 p-3 shadow-sm">
+      <img src="{{ url_for('static', filename=p.imagem) }}" class="card-img-top mb-3" alt="{{ p.nome }}">
+      <h5 class="card-title">{{ p.nome }}</h5>
+      <p class="card-text small">{{ p.descricao }}</p>
+      <p class="fw-bold">{{ p.preco | moeda }}</p>
+      <a href="{{ url_for('comprar', produto_id=p.id) }}" class="btn btn-custom w-100">Comprar</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

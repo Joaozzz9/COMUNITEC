@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>🛒 Comprar {{ produto.nome }}</h2>
+<p>Preço unitário: <strong>{{ produto.preco | moeda }}</strong></p>
+<form method="POST" class="mt-3">
+  <div class="mb-3">
+    <label>Quantidade:</label>
+    <input type="number" name="quantidade" value="1" min="1" class="form-control" style="width:120px;">
+  </div>
+  {% for item in ['mouse','teclado','fone'] %}
+  <div class="mb-3">
+    <label class="form-label">{{ item|capitalize }}:</label>
+    <select name="{{ item }}" class="form-select" onchange="mostrarOpcao(this, '{{ item }}')">
+      <option value="nao">Não</option>
+      <option value="sim">Sim</option>
+    </select>
+    <div id="{{ item }}_opcao" style="display:none;" class="mt-2">
+      <label>Tipo:</label>
+      <select name="{{ item }}_tipo" class="form-select" style="width:220px;">
+        <option value="Gamer">Gamer - {{ acessorios['Gamer'] | moeda }}</option>
+        <option value="Escritório">Escritório - {{ acessorios['Escritório'] | moeda }}</option>
+      </select>
+    </div>
+  </div>
+  {% endfor %}
+  <button type="submit" class="btn btn-custom">Adicionar ao Carrinho</button>
+</form>
+<script>
+function mostrarOpcao(sel, tipo){
+  document.getElementById(tipo + "_opcao").style.display = sel.value === "sim" ? "block" : "none";
+}
+</script>
+{% endblock %}

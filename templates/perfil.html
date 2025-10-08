@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>👤 Meu Perfil</h2>
+<form method="POST" enctype="multipart/form-data" class="mt-3">
+  <div class="mb-3">
+    <label>Nome:</label>
+    <input type="text" name="nome" class="form-control" value="{{ usuario.nome if usuario else '' }}">
+  </div>
+  <div class="mb-3">
+    <label>Endereço:</label>
+    <input type="text" name="endereco" class="form-control" value="{{ usuario.endereco if usuario else '' }}">
+  </div>
+  <div class="mb-3">
+    <label>Foto:</label>
+    <input type="file" name="foto" class="form-control">
+  </div>
+  {% if usuario and usuario.foto %}
+    <img src="{{ url_for('static', filename=usuario.foto) }}" width="120" class="rounded mb-3">
+  {% endif %}
+  <button type="submit" class="btn btn-custom">Salvar</button>
+</form>
+{% endblock %}
